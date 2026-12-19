@@ -4,7 +4,7 @@ Sito statico pronto per GitHub Pages, con backend Supabase opzionale per contare
 
 ## Cosa fa
 - La schermata iniziale mostra il testo concordato.
-- Il visitatore può scegliere se acconsentire al conteggio.
+- Il conteggio è aggregato: viene aggiornato soltanto quando si preme “Inizia la lettura”; non vengono creati identificativi individuali del browser né raccolti tipo di dispositivo o browser.
 - Il conteggio parte **solo quando viene premuto “Inizia la lettura”**; non viene registrata la semplice visita alla pagina.
 - Ogni pressione successiva viene conteggiata, anche dallo stesso browser.
 - La dashboard consente di vedere i browser registrati, il numero di inizi e di assegnare un nome personalizzato.

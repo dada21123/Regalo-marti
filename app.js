@@ -2,16 +2,9 @@
   const startButton = document.getElementById("start-reading");
   const intro = document.getElementById("intro");
   const letter = document.getElementById("letter");
-  const dialog = document.getElementById("consent-dialog");
-  const accept = document.getElementById("accept-consent");
-  const decline = document.getElementById("decline-consent");
   const progressFill = document.getElementById("progress-fill");
   const progressLabel = document.getElementById("progress-label");
   const paragraphs = [...document.querySelectorAll(".reveal")];
-  const CONSENT_KEY = "martina_reading_consent";
-  const DEVICE_KEY = "martina_reader_id";
-
-  let consent = localStorage.getItem(CONSENT_KEY);
   let client = null;
 
   function getClient() {
@@ -23,43 +16,19 @@
     return client;
   }
 
-  function getReaderId() {
-    let id = localStorage.getItem(DEVICE_KEY);
-    if (!id) {
-      id = (crypto.randomUUID ? crypto.randomUUID() : "r-" + Date.now() + "-" + Math.random().toString(16).slice(2));
-      localStorage.setItem(DEVICE_KEY, id);
-    }
-    return id;
-  }
-
-  function getDeviceType() {
-    const ua = navigator.userAgent;
-    if (/iPad|Tablet|PlayBook|Silk/i.test(ua)) return "Tablet";
-    if (/Mobi|Android|iPhone|iPod/i.test(ua)) return "Mobile";
-    return "Desktop";
-  }
-
-  function getBrowser() {
-    const ua = navigator.userAgent;
-    if (/Edg\//.test(ua)) return "Edge";
-    if (/Firefox\//.test(ua)) return "Firefox";
-    if (/CriOS|Chrome\//.test(ua)) return "Chrome";
-    if (/Safari\//.test(ua)) return "Safari";
-    return "Altro";
-  }
-
   async function recordReadingStart() {
-    if (consent !== "yes") return;
     const db = getClient();
     if (!db) {
       console.info("Supabase non configurato: evento non inviato.");
       return;
     }
     try {
+      // Un solo identificativo condiviso: viene conteggiato il totale dei click,
+      // senza creare profili o distinguere i singoli browser/dispositivi.
       const { error } = await db.rpc("record_reading_start", {
-        p_reader_id: getReaderId(),
-        p_device_type: getDeviceType(),
-        p_browser: getBrowser()
+        p_reader_id: "anonymous-aggregate",
+        p_device_type: "Non raccolto",
+        p_browser: "Non raccolto"
       });
       if (error) console.warn("Registrazione non riuscita:", error.message);
     } catch (e) {
@@ -103,27 +72,8 @@
   }
 
   startButton.addEventListener("click", async () => {
-    // L'evento viene registrato soltanto qui: mai al caricamento della pagina.
-    if (consent === null) {
-      dialog.showModal();
-      return;
-    }
-    if (consent === "yes") await recordReadingStart();
-    showLetter();
-  });
-
-  accept.addEventListener("click", async () => {
-    consent = "yes";
-    localStorage.setItem(CONSENT_KEY, "yes");
-    dialog.close();
-    await recordReadingStart();
-    showLetter();
-  });
-
-  decline.addEventListener("click", () => {
-    consent = "no";
-    localStorage.setItem(CONSENT_KEY, "no");
-    dialog.close();
+    // Registra soltanto il click esplicito su "Inizia la lettura", mai la visita.
+    void recordReadingStart();
     showLetter();
   });
 })();
