@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Area privata · Martina</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script defer src="admin.js"></script>
+  <style>
+    .admin-shell{width:min(1000px,100%);margin:auto;padding:35px 18px}.admin-card{padding:26px;border-radius:24px;margin-top:18px}.admin-card h1{font-size:2.3rem;margin:8px 0}.admin-card input{width:100%;padding:13px;margin:7px 0 12px;border:1px solid var(--line);border-radius:12px;background:#21182a;color:white;font:inherit}.admin-card button{margin:4px 8px 4px 0}.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;font-size:.88rem}th,td{text-align:left;padding:13px 10px;border-bottom:1px solid var(--line);white-space:nowrap}th{color:#d9b8e4;font-size:.72rem;letter-spacing:.1em}.muted{color:var(--muted);font-size:.85rem}.hidden{display:none!important}.device-name{min-width:150px}
+  </style>
+</head>
+<body>
+  <div class="admin-shell">
+    <section class="admin-card glass" id="login-panel">
+      <div class="eyebrow">AREA RISERVATA</div><h1>Dashboard ❤️</h1>
+      <p class="muted">Accedi con l'account amministratore Supabase.</p>
+      <form id="login-form"><label>Email<input id="email" type="email" autocomplete="username" required></label><label>Password<input id="password" type="password" autocomplete="current-password" required></label><button class="primary-button compact" type="submit">Accedi</button></form>
+      <p id="login-message" class="muted" role="status"></p>
+    </section>
+    <section class="admin-card glass hidden" id="dashboard">
+      <div class="eyebrow">PANORAMICA</div><h1>Inizi di lettura</h1>
+      <p class="muted">Ogni pressione su “Inizia la lettura” viene conteggiata. I dispositivi sono identificati da un ID casuale del browser.</p>
+      <h2 id="total-starts">—</h2><p class="muted">pressioni registrate in totale</p>
+      <div class="table-wrap"><table><thead><tr><th>DISPOSITIVO</th><th>TIPO</th><th>BROWSER</th><th>INIZI</th><th>ULTIMO INIZIO</th></tr></thead><tbody id="devices-body"></tbody></table></div>
+      <p id="dashboard-message" class="muted"></p><button class="quiet-button" id="logout" type="button">Esci</button>
+    </section>
+  </div>
+</body>
+</html>

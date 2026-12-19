@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#160f20">
+  <title>Una lettera per Martina ❤️</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <main class="shell">
+    <section class="intro glass" id="intro">
+      <div class="eyebrow">UNA LETTERA PER TE</div>
+      <div class="heart-mark" aria-hidden="true">♡</div>
+      <h1>Ciao Marti <span>❤️</span></h1>
+      <div class="intro-copy">
+        <p>Prima che tu inizi a leggere, vorrei dirti una cosa: sappi che so che sei qui e che stai leggendo queste parole.</p>
+        <p>Se per caso hai aperto questa pagina senza il mio permesso, ti chiedo un'ultima volta di fermarti e chiuderla.</p>
+        <p>Non voglio obbligarti a fare nulla, né impedirti di scegliere. Alla fine, la decisione rimane soltanto tua.</p>
+        <p>Se invece hai deciso di continuare, allora puoi iniziare.</p>
+        <p>Buona lettura, Marti. ❤️</p>
+      </div>
+      <button class="primary-button" id="start-reading" type="button">Inizia la lettura <span>✨</span></button>
+      <p class="tiny-note">Prenditi tutto il tempo che vuoi.</p>
+    </section>
+
+    <section class="letter-wrap hidden" id="letter" aria-live="polite">
+      <header class="reading-header">
+        <span>UNA LETTERA PER MARTINA</span>
+        <span id="progress-label">0%</span>
+      </header>
+      <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+      <article class="letter glass">
+        <div class="letter-kicker">DA LEGGERE CON CALMA</div>
+        <h2>Ciao 'more <span>❤️</span></h2>
+        <div class="letter-body">
+          <p class="reveal">Ti scrivo questo per un motivo… hai finalmente fatto la tua scelta, io non so cosa tu abbia scelto ora, ma so che lo hai fatto quindi andiamo al dunque:</p>
+          <p class="reveal">Marti oggi, 18/12/2026 ho pensato a lungo, per ore e ore queste parole, a quello che provo, a quello che voglio… sono arrivato alla conclusione che mi sto <em>innamorando della tua persona</em> e quando leggerai questo messaggio penso che sarà più che confermato.. ho notato che quando non sono con te sento un vuoto che non riesco a colmare con nulla, alcol, palestra, calcetto…</p>
+          <p class="reveal">Martina, mi piace il tuo viso, i tuoi occhi, il tuo sorriso, la tua risata, la tua voce, il modo in cui sdrammatizzi cercando di far ridere anche una persona in lutto, trovi il modo per rendere felici le persone, spesso a costo della tua stessa salute, mentale o fisica.</p>
+          <p class="reveal">Sono decisamente poco pratico nel scrivere, sopra quindi non aspettarti chissà che cosa.</p>
+          <p class="reveal">È vero, non sono una persona perfetta, non sarò in grado di essere sempre dolce, sempre felice o mai geloso, ed è anche vero che cerco spesso attenzioni, anche quando so che dovrei smettere o che insisto spesso su qualcosa o che scherzo molto a livello sessuale, e spesso alle persone questo può dar fastidio, eppure mi trovo qui a scriverti un messaggio che rovinerà tutto, tutto quello che abbiamo sudato per costruirci nell’ultimo periodo.</p>
+        </div>
+        <div class="letter-end">Con tutto quello che ho da dirti ancora… <span>❤️</span></div>
+      </article>
+      <footer class="reading-footer">Continua a scorrere, senza fretta.</footer>
+    </section>
+  </main>
+
+  <dialog class="consent-dialog" id="consent-dialog">
+    <div class="dialog-card glass">
+      <div class="eyebrow">UNA PICCOLA NOTA</div>
+      <h2>Prima di iniziare</h2>
+      <p>Se acconsenti, questa pagina salverà un identificativo casuale del browser e registrerà ogni pressione su “Inizia la lettura”. Non vengono raccolti posizione, nome o impronte digitali del dispositivo.</p>
+      <p class="dialog-muted">Puoi leggere anche senza acconsentire: in quel caso non verrà registrato l'inizio della lettura.</p>
+      <div class="dialog-actions">
+        <button class="quiet-button" id="decline-consent" type="button">Continua senza tracciamento</button>
+        <button class="primary-button compact" id="accept-consent" type="button">Acconsento</button>
+      </div>
+      <a class="privacy-link" href="privacy.html">Informativa privacy</a>
+    </div>
+  </dialog>
+</body>
+</html>
