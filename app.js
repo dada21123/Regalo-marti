@@ -1,4 +1,6 @@
+
 (() => {
+
   const startButton = document.getElementById("start-reading");
   const intro = document.getElementById("intro");
   const letter = document.getElementById("letter");
@@ -16,7 +18,6 @@
   const START_SECONDS = 41;
 
   let client = null;
-
   let spotifyAPI = null;
   let spotifyController = null;
 
@@ -25,12 +26,13 @@
   let spotifyPlayerReady = false;
   let spotifyPlaying = false;
 
-  let startPlaybackWhenReady = false;
   let progressInitialized = false;
+  let revealInitialized = false;
 
   /* SUPABASE */
 
   function getClient() {
+
     if (client) return client;
 
     const cfg = window.APP_CONFIG || {};
@@ -52,11 +54,13 @@
   }
 
   async function recordReadingStart() {
+
     const db = getClient();
 
     if (!db) return;
 
     try {
+
       const { error } = await db.rpc("record_reading_start", {
         p_reader_id: "anonymous-aggregate",
         p_device_type: "Non raccolto",
@@ -64,19 +68,20 @@
       });
 
       if (error) {
-        console.warn(
-          "Registrazione non riuscita:",
-          error.message
-        );
+        console.warn("Registrazione non riuscita:", error.message);
       }
+
     } catch (error) {
+
       console.warn("Registrazione non riuscita.");
+
     }
   }
 
   /* APERTURA LETTERA */
 
   function showLetter() {
+
     intro.classList.add("hidden");
     letter.classList.remove("hidden");
 
@@ -89,54 +94,69 @@
     updateProgress();
   }
 
-  function setupReveal() {
-    if (!("IntersectionObserver" in window)) {
-      paragraphs.forEach(p => {
-        p.classList.add("visible");
-      });
+  /* ANIMAZIONE PARAGRAFI */
 
+  function setupReveal() {
+
+    if (revealInitialized) return;
+
+    revealInitialized = true;
+
+    if (!("IntersectionObserver" in window)) {
+
+      paragraphs.forEach(p => p.classList.add("visible"));
       return;
+
     }
 
-    const observer = new IntersectionObserver(
-      entries => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("visible");
-            observer.unobserve(entry.target);
-          }
-        });
-      },
-      {
-        threshold: 0.12,
-        rootMargin: "0px 0px -35px 0px"
-      }
-    );
+    const observer = new IntersectionObserver(entries => {
 
-    paragraphs.forEach(p => {
-      observer.observe(p);
+      entries.forEach(entry => {
+
+        if (entry.isIntersecting) {
+
+          entry.target.classList.add("visible");
+          observer.unobserve(entry.target);
+
+        }
+
+      });
+
+    }, {
+      threshold: 0.12,
+      rootMargin: "0px 0px -35px 0px"
     });
+
+    paragraphs.forEach(p => observer.observe(p));
+
   }
 
+  /* PROGRESS BAR */
+
   function updateProgress() {
+
     if (progressInitialized) return;
 
     progressInitialized = true;
 
     function update() {
+
       const max =
-        document.documentElement.scrollHeight -
-        window.innerHeight;
+        document.documentElement.scrollHeight - window.innerHeight;
 
       const percentage = max <= 0
         ? 100
         : Math.min(
             100,
-            Math.round((window.scrollY / max) * 100)
+            Math.max(
+              0,
+              Math.round((window.scrollY / max) * 100)
+            )
           );
 
       progressFill.style.width = percentage + "%";
       progressLabel.textContent = percentage + "%";
+
     }
 
     window.addEventListener("scroll", update, {
@@ -146,43 +166,33 @@
     window.addEventListener("resize", update);
 
     update();
+
   }
 
   /* SPOTIFY */
 
   function spotifyMessage(message) {
+
     spotifyStatus.textContent = message;
+
   }
 
   function updateSpotifyButton() {
-    spotifyButton.textContent = spotifyPlaying
-      ? "Ⅱ Pausa"
-      : "▶ Riproduci";
-  }
 
-  function playSpotify() {
-    if (!spotifyController || !spotifyPlayerReady) {
-      startPlaybackWhenReady = true;
+    if (spotifyPlaying) {
 
-      spotifyMessage(
-        "Spotify si sta caricando. Attendi qualche secondo..."
-      );
+      spotifyButton.textContent = "Ⅱ Pausa";
 
-      return;
+    } else {
+
+      spotifyButton.textContent = "▶ Riproduci";
+
     }
 
-    try {
-      spotifyController.play();
-
-      spotifyMessage("Avvio della musica...");
-    } catch (error) {
-      spotifyMessage(
-        "Usa il pulsante Riproduci nel player Spotify."
-      );
-    }
   }
 
   function createSpotifyPlayer() {
+
     if (!spotifyAPI || spotifyPlayerCreated) return;
 
     spotifyPlayerCreated = true;
@@ -197,14 +207,16 @@
         height: 152
       },
       controller => {
+
         spotifyController = controller;
 
         controller.addListener("ready", () => {
+
           /*
-           * Il brano viene caricato dal secondo 41.
-           * Il punto iniziale viene applicato quando
-           * viene avviata la riproduzione.
-           */
+            Carica la canzone dal secondo 41.
+            La riproduzione partirà quando verrà premuto
+            il pulsante Riproduci.
+          */
 
           controller.loadEntity(
             SPOTIFY_URI,
@@ -213,55 +225,52 @@
           );
 
           spotifyPlayerReady = true;
+
           spotifyButton.disabled = false;
+          spotifyButton.textContent = "▶ Riproduci da 00:41";
 
           spotifyMessage(
-            "Canzone pronta dal minuto 00:41."
+            "La musica è pronta. Premi Riproduci ♡"
           );
 
-          /*
-           * Se l'utente ha già premuto Inizia la lettura
-           * mentre Spotify si stava caricando, proviamo
-           * comunque ad avviare la riproduzione.
-           */
-
-          if (startPlaybackWhenReady) {
-            startPlaybackWhenReady = false;
-            playSpotify();
-          }
         });
 
-        controller.addListener(
-          "playback_started",
-          () => {
-            spotifyPlaying = true;
+        controller.addListener("playback_started", () => {
 
-            updateSpotifyButton();
+          spotifyPlaying = true;
 
-            spotifyMessage("La musica è in riproduzione ♡");
+          updateSpotifyButton();
+
+          spotifyMessage("La musica è in riproduzione ♡");
+
+        });
+
+        controller.addListener("playback_update", event => {
+
+          spotifyPlaying = !event.data.isPaused;
+
+          updateSpotifyButton();
+
+          if (event.data.isPaused) {
+
+            spotifyMessage("Musica in pausa.");
+
           }
-        );
 
-        controller.addListener(
-          "playback_update",
-          event => {
-            spotifyPlaying = !event.data.isPaused;
+        });
 
-            updateSpotifyButton();
-
-            if (spotifyPlaying) {
-              spotifyMessage("La musica è in riproduzione ♡");
-            }
-          }
-        );
       }
     );
+
   }
 
   function loadSpotifyAPI() {
+
     if (spotifyAPI) {
+
       createSpotifyPlayer();
       return;
+
     }
 
     if (spotifyScriptStarted) return;
@@ -269,79 +278,74 @@
     spotifyScriptStarted = true;
 
     window.onSpotifyIframeApiReady = API => {
+
       spotifyAPI = API;
+
       createSpotifyPlayer();
+
     };
 
     const script = document.createElement("script");
 
-    script.src =
-      "https://open.spotify.com/embed/iframe-api/v1";
-
+    script.src = "https://open.spotify.com/embed/iframe-api/v1";
     script.async = true;
 
     script.onerror = () => {
+
       spotifyScriptStarted = false;
+
+      spotifyButton.disabled = true;
 
       spotifyMessage(
         "Spotify non è riuscito a caricarsi. Ricarica la pagina."
       );
+
     };
 
     document.body.appendChild(script);
+
   }
 
-  /* PULSANTE PLAY / PAUSA */
+  /* PLAY / PAUSA */
 
   spotifyButton.addEventListener("click", () => {
-    if (!spotifyController || !spotifyPlayerReady) {
-      spotifyMessage("Attendi il caricamento di Spotify.");
-      return;
-    }
+
+    if (!spotifyController || !spotifyPlayerReady) return;
 
     try {
+
       if (spotifyPlaying) {
+
         spotifyController.pause();
-        spotifyMessage("Musica in pausa.");
+
       } else {
-        playSpotify();
+
+        spotifyController.play();
+
+        spotifyMessage("Avvio della musica...");
+
       }
+
     } catch (error) {
+
       spotifyMessage(
         "Non riesco ad avviare Spotify. Prova dai controlli del player."
       );
+
     }
+
   });
 
   /* INIZIA LA LETTURA */
 
   startButton.addEventListener("click", () => {
+
     void recordReadingStart();
 
     showLetter();
 
-    /*
-     * Il comando play viene eseguito direttamente
-     * durante il clic dell'utente, quando possibile.
-     */
+    loadSpotifyAPI();
 
-    if (spotifyPlayerReady) {
-      playSpotify();
-    } else {
-      startPlaybackWhenReady = true;
-
-      spotifyMessage(
-        "Sto preparando la musica..."
-      );
-    }
   });
-
-  /*
-   * Carichiamo Spotify già nella schermata iniziale,
-   * così il player ha più tempo per essere pronto
-   * quando l'utente preme Inizia la lettura.
-   */
-
-  loadSpotifyAPI();
 
 })();
