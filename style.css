@@ -407,3 +407,73 @@ body.reading-active::before {
     transition-duration: .01ms !important;
   }
 }
+
+/* SCRITTE DECORATIVE SULLO SFONDO */
+.background-words {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  z-index: 0;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+  opacity: 0.075;
+}
+
+.word-line {
+  position: absolute;
+  left: 0;
+  width: max-content;
+  white-space: nowrap;
+  font-family: "DM Sans", sans-serif;
+  font-size: clamp(1.1rem, 3vw, 2rem);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: #f1b9f4;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+  animation: backgroundDrift 55s linear infinite;
+}
+
+.line-one {
+  top: 12%;
+  animation-duration: 65s;
+}
+
+.line-two {
+  top: 30%;
+  animation-duration: 75s;
+  animation-direction: reverse;
+}
+
+.line-three {
+  top: 49%;
+  animation-duration: 60s;
+}
+
+.line-four {
+  top: 68%;
+  animation-duration: 70s;
+  animation-direction: reverse;
+}
+
+.line-five {
+  top: 87%;
+  animation-duration: 80s;
+}
+
+@keyframes backgroundDrift {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-35%);
+  }
+}
+
+/* CONTENUTO SEMPRE SOPRA LE SCRITTE */
+.shell {
+  position: relative;
+  z-index: 1;
+}
