@@ -1,282 +1,452 @@
 
-*{box-sizing:border-box}
-
-:root{
-  color-scheme:dark;
-  --ink:#f7effa;
-  --muted:#c5b4ce;
-  --pink:#efb5f5;
-  --line:rgba(255,255,255,.13)
+* {
+  box-sizing: border-box;
 }
 
-html{scroll-behavior:smooth}
+:root {
+  color-scheme: dark;
+  --ink: #f7effa;
+  --muted: #c5b4ce;
+  --pink: #efb5f5;
+  --line: rgba(255,255,255,.13);
+}
 
-body{
-  margin:0;
-  min-height:100vh;
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
   background:
-    radial-gradient(ellipse at 18% 10%,#42244e 0,transparent 42%),
-    radial-gradient(ellipse at 88% 78%,#39203d 0,transparent 38%),
+    radial-gradient(ellipse at 18% 10%, #42244e 0, transparent 42%),
+    radial-gradient(ellipse at 88% 78%, #39203d 0, transparent 38%),
     #120d19;
-  color:var(--ink);
-  font-family:"DM Sans",sans-serif;
-  overflow-x:hidden
+  color: var(--ink);
+  font-family: "DM Sans", sans-serif;
+  overflow-x: hidden;
 }
 
-.ambient{
-  position:fixed;
-  z-index:-1;
-  width:340px;
-  height:340px;
-  border-radius:50%;
-  filter:blur(90px);
-  opacity:.28;
-  pointer-events:none
+.ambient {
+  position: fixed;
+  z-index: -1;
+  width: 340px;
+  height: 340px;
+  border-radius: 50%;
+  filter: blur(90px);
+  opacity: .28;
+  pointer-events: none;
 }
 
-.ambient-one{
-  background:#bd6ccf;
-  top:-150px;
-  left:-100px
+.ambient-one {
+  background: #bd6ccf;
+  top: -150px;
+  left: -100px;
 }
 
-.ambient-two{
-  background:#7d4b9d;
-  right:-170px;
-  bottom:-130px
+.ambient-two {
+  background: #7d4b9d;
+  right: -170px;
+  bottom: -130px;
 }
 
-.shell{
-  width:min(760px,100%);
-  margin:0 auto;
-  padding:clamp(20px,5vw,58px) 18px 70px
+/* CONTENITORE */
+
+.shell {
+  position: relative;
+  z-index: 1;
+  width: min(760px, 100%);
+  margin: 0 auto;
+  padding: clamp(20px, 5vw, 58px) 18px 70px;
 }
 
-.glass{
-  background:linear-gradient(145deg,rgba(255,255,255,.105),rgba(255,255,255,.035));
-  border:1px solid var(--line);
-  box-shadow:0 24px 80px rgba(0,0,0,.32),inset 0 1px 0 rgba(255,255,255,.12);
-  backdrop-filter:blur(24px);
-  -webkit-backdrop-filter:blur(24px)
+.glass {
+  background: linear-gradient(
+    145deg,
+    rgba(255,255,255,.105),
+    rgba(255,255,255,.035)
+  );
+
+  border: 1px solid var(--line);
+
+  box-shadow:
+    0 24px 80px rgba(0,0,0,.32),
+    inset 0 1px 0 rgba(255,255,255,.12);
+
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
 }
 
-.intro{
-  min-height:calc(100svh - 110px);
-  padding:clamp(26px,6vw,58px);
-  border-radius:30px;
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  justify-content:center;
-  text-align:center;
-  animation:rise .9s ease both
+/* INTRO */
+
+.intro {
+  min-height: calc(100svh - 110px);
+  padding: clamp(26px, 6vw, 58px);
+  border-radius: 30px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  text-align: center;
+  animation: rise .9s ease both;
 }
 
-.eyebrow,.reading-header,.letter-kicker{
-  font-size:.68rem;
-  letter-spacing:.22em;
-  font-weight:700;
-  color:#d9b8e4
+.eyebrow,
+.reading-header,
+.letter-kicker {
+  font-size: .68rem;
+  letter-spacing: .22em;
+  font-weight: 700;
+  color: #d9b8e4;
 }
 
-.heart-mark{
-  font-family:Georgia,serif;
-  font-size:2.6rem;
-  color:#e6a8f0;
-  margin:20px 0 4px;
-  opacity:.9
+.heart-mark {
+  font-family: Georgia, serif;
+  font-size: 2.6rem;
+  color: #e6a8f0;
+  margin: 20px 0 4px;
+  opacity: .9;
 }
 
-h1,h2{
-  font-family:"Playfair Display",serif;
-  font-weight:600;
-  letter-spacing:-.035em
+h1, h2 {
+  font-family: "Playfair Display", serif;
+  font-weight: 600;
+  letter-spacing: -.035em;
 }
 
-h1{
-  font-size:clamp(2.7rem,8vw,4.7rem);
-  margin:4px 0 24px
+h1 {
+  font-size: clamp(2.7rem, 8vw, 4.7rem);
+  margin: 4px 0 24px;
 }
 
-h1 span,h2 span{
-  font-family:inherit;
-  font-size:.7em
+h1 span,
+h2 span {
+  font-family: inherit;
+  font-size: .7em;
 }
 
-.intro-copy{
-  max-width:560px;
-  color:#e6d9eb;
-  font-size:clamp(.97rem,2.4vw,1.08rem);
-  line-height:1.85
+.intro-copy {
+  max-width: 560px;
+  color: #e6d9eb;
+  font-size: clamp(.97rem, 2.4vw, 1.08rem);
+  line-height: 1.85;
 }
 
-.intro-copy p{margin:0 0 12px}
-
-.primary-button{
-  border:0;
-  border-radius:999px;
-  padding:16px 27px;
-  margin-top:27px;
-  background:linear-gradient(110deg,#b96bc9,#8e58b0);
-  color:white;
-  font:600 1rem "DM Sans",sans-serif;
-  box-shadow:0 9px 28px rgba(164,91,188,.28);
-  cursor:pointer;
-  transition:transform .25s,filter .25s
+.intro-copy p {
+  margin: 0 0 12px;
 }
 
-.primary-button:hover{
-  transform:translateY(-2px);
-  filter:brightness(1.1)
+.primary-button {
+  border: 0;
+  border-radius: 999px;
+  padding: 16px 27px;
+  margin-top: 27px;
+
+  background: linear-gradient(110deg, #b96bc9, #8e58b0);
+  color: white;
+
+  font: 600 1rem "DM Sans", sans-serif;
+
+  box-shadow: 0 9px 28px rgba(164,91,188,.28);
+
+  cursor: pointer;
+  transition: transform .25s, filter .25s;
 }
 
-.primary-button:focus-visible,.quiet-button:focus-visible{
-  outline:2px solid #f2c6fa;
-  outline-offset:4px
+.primary-button:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.1);
 }
 
-.tiny-note{
-  font-size:.75rem;
-  color:#a994b2;
-  margin:16px 0 0
+.primary-button:focus-visible,
+.quiet-button:focus-visible {
+  outline: 2px solid #f2c6fa;
+  outline-offset: 4px;
 }
 
-.hidden{display:none!important}
-
-.letter-wrap{animation:rise .75s ease both}
-
-.reading-header{
-  display:flex;
-  justify-content:space-between;
-  margin:8px 4px 12px;
-  font-size:.64rem
+.tiny-note {
+  font-size: .75rem;
+  color: #a994b2;
+  margin: 16px 0 0;
 }
 
-/* PROGRESS BAR FISSA DURANTE LA LETTURA */
-
-.progress-track{
-  position:sticky;
-  top:0;
-  width:100%;
-  height:4px;
-  border-radius:0;
-  background:rgba(255,255,255,.12);
-  overflow:hidden;
-  z-index:9999;
-  backdrop-filter:blur(15px);
-  -webkit-backdrop-filter:blur(15px);
-  margin:0 0 18px
+.privacy-link {
+  display: inline-block;
+  margin-top: 20px;
+  color: #d6b1e1;
+  font-size: .78rem;
 }
 
-.progress-fill{
-  height:100%;
-  width:0;
-  background:linear-gradient(90deg,#ad6cbe,#efb5f5);
-  transition:width .15s linear
+.hidden {
+  display: none !important;
 }
 
-.letter{
-  border-radius:28px;
-  padding:clamp(25px,6vw,54px)
+/* LETTURA */
+
+.letter-wrap {
+  animation: rise .75s ease both;
 }
 
-.letter h2{
-  font-size:clamp(2.2rem,7vw,3.3rem);
-  margin:18px 0 30px
+.reading-header {
+  display: flex;
+  justify-content: space-between;
+  margin: 8px 4px 12px;
+  font-size: .64rem;
 }
 
-.letter-body{
-  font-size:clamp(1.02rem,2.5vw,1.14rem);
-  line-height:2;
-  color:#eee3f1
+/* PROGRESS BAR */
+
+.progress-track {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  height: 4px;
+
+  border-radius: 0;
+  background: rgba(255,255,255,.12);
+  overflow: hidden;
+
+  z-index: 9999;
+
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+
+  margin: 0 0 18px;
 }
 
-.letter-body p{
-  margin:0 0 28px;
-  padding:0 0 25px;
-  border-bottom:1px solid rgba(255,255,255,.09)
+.progress-fill {
+  height: 100%;
+  width: 0;
+
+  background: linear-gradient(
+    90deg,
+    #ad6cbe,
+    #efb5f5
+  );
+
+  transition: width .15s linear;
 }
 
-.letter-body p:last-child{
-  border:0;
-  margin-bottom:4px
+/* SPOTIFY */
+
+.spotify-card {
+  width: min(100%, 420px);
+  margin: 0 auto 20px;
+  padding: 12px;
+
+  border: 1px solid rgba(255,255,255,.13);
+  border-radius: 18px;
+
+  background: rgba(30,20,39,.82);
+
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+
+  box-shadow: 0 12px 35px rgba(0,0,0,.25);
 }
 
-.letter-body em{
-  font-style:normal;
-  color:#f1b9f4;
-  text-shadow:0 0 22px rgba(231,153,242,.18)
+.spotify-title {
+  color: #f1c8f5;
+  font-family: "Playfair Display", serif;
+  font-size: 1rem;
+  margin: 0 0 10px 4px;
 }
 
-.reveal{
-  opacity:0;
-  transform:translateY(22px);
-  transition:opacity .8s ease,transform .8s ease
+#spotify-embed {
+  width: 100%;
+  min-height: 152px;
 }
 
-.reveal.visible{
-  opacity:1;
-  transform:translateY(0)
+#spotify-embed iframe {
+  display: block;
+  width: 100%;
+  border: 0;
+  border-radius: 12px;
 }
 
-.letter-end{
-  border-top:1px solid var(--line);
-  padding-top:25px;
-  margin-top:24px;
-  color:#cbb6d3;
-  font-family:"Playfair Display",serif;
-  font-size:1.1rem
+.spotify-status {
+  color: #c5b4ce;
+  font-size: .72rem;
+  margin: 10px 4px 2px;
 }
 
-.reading-footer{
-  text-align:center;
-  color:#a994b2;
-  font-size:.76rem;
-  padding:24px
+/* LETTERA */
+
+.letter {
+  border-radius: 28px;
+  padding: clamp(25px, 6vw, 54px);
 }
 
-.privacy-link{
-  display:inline-block;
-  margin-top:20px;
-  color:#d6b1e1;
-  font-size:.78rem
+.letter h2 {
+  font-size: clamp(2.2rem, 7vw, 3.3rem);
+  margin: 18px 0 30px;
 }
 
-@keyframes rise{
-  from{
-    opacity:0;
-    transform:translateY(18px)
+.letter-body {
+  font-size: clamp(1.02rem, 2.5vw, 1.14rem);
+  line-height: 2;
+  color: #f7effa;
+  text-shadow: 0 1px 12px rgba(20,10,28,.2);
+}
+
+.letter-body p {
+  margin: 0 0 28px;
+  padding: 0 0 25px;
+  border-bottom: 1px solid rgba(255,255,255,.09);
+}
+
+.letter-body p:last-child {
+  border: 0;
+  margin-bottom: 4px;
+}
+
+.letter-body em {
+  font-style: normal;
+  color: #f1b9f4;
+  text-shadow: 0 0 22px rgba(231,153,242,.18);
+}
+
+/* ANIMAZIONE PARAGRAFI */
+
+.reveal {
+  opacity: 0;
+  transform: translateY(22px);
+
+  transition:
+    opacity .8s ease,
+    transform .8s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.letter-end {
+  border-top: 1px solid var(--line);
+  padding-top: 25px;
+  margin-top: 24px;
+
+  color: #cbb6d3;
+  font-family: "Playfair Display", serif;
+  font-size: 1.1rem;
+}
+
+.reading-footer {
+  text-align: center;
+  color: #a994b2;
+  font-size: .76rem;
+  padding: 24px;
+}
+
+/* SFONDO TIPOGRAFICO */
+
+body.reading-active::before {
+  content:
+    "Ti scrivo questo per un motivo... "
+    "Inizio a pensare che mi sto innamorando di te. "
+    "Amare invece per me è quando vedendo o conoscendo "
+    "anche i difetti di una persona la scegli. "
+    "Trovi gioia nella loro presenza, nel loro esserci. "
+    "Ti scrivo questo per un motivo... "
+    "Inizio a pensare che mi sto innamorando di te. "
+    "Amare invece per me è quando vedendo o conoscendo "
+    "anche i difetti di una persona la scegli. ";
+
+  position: fixed;
+  inset: -20%;
+  z-index: 0;
+
+  pointer-events: none;
+
+  color: #e7b9ef;
+  opacity: .16;
+
+  font-family: "Playfair Display", serif;
+  font-size: clamp(24px, 4vw, 48px);
+  font-weight: 600;
+
+  line-height: 2.1;
+  letter-spacing: 2px;
+
+  overflow: hidden;
+  overflow-wrap: anywhere;
+
+  filter: blur(3px);
+  transform: rotate(-8deg) scale(1.15);
+}
+
+/* SFUMATURA DEL VETRO */
+
+.letter.glass {
+  background: linear-gradient(
+    145deg,
+    rgba(255,255,255,.105),
+    rgba(255,255,255,.055)
+  );
+
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+}
+
+/* ANIMAZIONI */
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
   }
-  to{
-    opacity:1;
-    transform:translateY(0)
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
   }
 }
 
-@media(max-width:520px){
-  .shell{
-    padding:14px 12px 45px
+/* TELEFONI */
+
+@media(max-width:520px) {
+  .shell {
+    padding: 14px 12px 45px;
   }
 
-  .intro{
-    min-height:calc(100svh - 60px);
-    padding:28px 21px;
-    border-radius:24px
+  .intro {
+    min-height: calc(100svh - 60px);
+    padding: 28px 21px;
+    border-radius: 24px;
   }
 
-  .dialog-actions{flex-direction:column}
+  .dialog-actions {
+    flex-direction: column;
+  }
 
-  .quiet-button{width:100%}
+  .quiet-button {
+    width: 100%;
+  }
 
-  .primary-button.compact{width:100%}
+  .primary-button.compact {
+    width: 100%;
+  }
 
-  .letter{border-radius:23px}
+  .letter {
+    border-radius: 23px;
+  }
+
+  .spotify-card {
+    border-radius: 15px;
+  }
 }
 
-@media(prefers-reduced-motion:reduce){
-  *,*::before,*::after{
-    scroll-behavior:auto!important;
-    animation-duration:.01ms!important;
-    transition-duration:.01ms!important
+/* ACCESSIBILITÀ */
+
+@media(prefers-reduced-motion:reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
   }
 }
