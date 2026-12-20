@@ -4,7 +4,6 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#160f20">
-
   <title>Una lettera per Te</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -12,19 +11,28 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="style.css">
-
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="config.js"></script>
   <script defer src="app.js"></script>
 </head>
 
 <body>
+
+  <div class="background-words" aria-hidden="true">
+    <div class="word-line line-one">CI SONO COSE CHE MERITANO DI ESSERE LETTE CON CALMA ♡ CI SONO COSE CHE MERITANO DI ESSERE LETTE CON CALMA ♡</div>
+    <div class="word-line line-two">OGNI PAROLA HA IL SUO TEMPO ✦ OGNI PAROLA HA IL SUO TEMPO ✦ OGNI PAROLA HA IL SUO TEMPO ✦</div>
+    <div class="word-line line-three">PRENDITI QUALCHE MINUTO PER TE ♡ PRENDITI QUALCHE MINUTO PER TE ♡</div>
+    <div class="word-line line-four">UNA LETTERA PER TE ✧ UNA LETTERA PER TE ✧ UNA LETTERA PER TE ✧</div>
+    <div class="word-line line-five">CI SONO COSE CHE MERITANO DI ESSERE LETTE CON CALMA ♡ CI SONO COSE CHE MERITANO DI ESSERE LETTE CON CALMA ♡</div>
+  </div>
+
   <div class="ambient ambient-one"></div>
   <div class="ambient ambient-two"></div>
 
   <main class="shell">
 
     <section class="intro glass" id="intro">
+
       <div class="eyebrow">UNA LETTERA PER TE</div>
       <div class="heart-mark" aria-hidden="true">♡</div>
 
@@ -46,9 +54,8 @@
 
       <p class="tiny-note">Prenditi tutto il tempo che vuoi.</p>
 
-      <a class="privacy-link" href="privacy.html">
-        Informativa privacy
-      </a>
+      <a class="privacy-link" href="privacy.html">Informativa privacy</a>
+
     </section>
 
     <section class="letter-wrap hidden" id="letter" aria-live="polite">
@@ -63,14 +70,25 @@
       </div>
 
       <div class="spotify-card">
-        <div class="spotify-title">
-          La nostra colonna sonora ♡
+
+        <div class="spotify-title">La nostra colonna sonora ♡</div>
+
+        <div class="spotify-frame">
+          <div id="spotify-embed"></div>
         </div>
 
-        <div id="spotify-embed"></div>
+        <button class="spotify-control" id="spotify-toggle" type="button" disabled>
+          ▶ Riproduci
+        </button>
+
+        <p class="spotify-status" id="spotify-status">
+          La musica ti accompagnerà durante la lettura.
+        </p>
+
       </div>
 
       <article class="letter glass">
+
         <div class="letter-kicker">DA LEGGERE CON CALMA</div>
 
         <h2>Ciao 'more</h2>
@@ -121,6 +139,8 @@
       </footer>
 
     </section>
+
   </main>
+
 </body>
 </html>
