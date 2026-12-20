@@ -1,3 +1,4 @@
+
 * {
   box-sizing: border-box;
 }
@@ -18,70 +19,17 @@ body {
   margin: 0;
   min-height: 100vh;
   background:
-    radial-gradient(ellipse at 18% 10%,#42244e 0,transparent 42%),
-    radial-gradient(ellipse at 88% 78%,#39203d 0,transparent 38%),
+    radial-gradient(ellipse at 18% 10%, #42244e 0, transparent 42%),
+    radial-gradient(ellipse at 88% 78%, #39203d 0, transparent 38%),
     #120d19;
   color: var(--ink);
   font-family: "DM Sans", sans-serif;
   overflow-x: hidden;
 }
 
-/* TESTO ANIMATO SULLO SFONDO */
-.background-words {
-  position: fixed;
-  inset: 0;
-  z-index: 0;
-  overflow: hidden;
-  pointer-events: none;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-evenly;
-  opacity: .20;
-  filter: blur(1px);
-}
-
-.word-line {
-  width: max-content;
-  white-space: nowrap;
-  font-family: "Playfair Display", serif;
-  font-size: clamp(1.5rem, 4vw, 3.2rem);
-  letter-spacing: .12em;
-  font-weight: 600;
-  color: #e8c6f0;
-  animation: moveText 38s linear infinite;
-}
-
-.line-two {
-  animation-duration: 46s;
-  animation-direction: reverse;
-  font-size: clamp(1.2rem, 3vw, 2.5rem);
-}
-
-.line-three {
-  animation-duration: 42s;
-}
-
-.line-four {
-  animation-duration: 50s;
-  animation-direction: reverse;
-}
-
-.line-five {
-  animation-duration: 44s;
-}
-
-@keyframes moveText {
-  from {
-    transform: translateX(0);
-  }
-  to {
-    transform: translateX(-35%);
-  }
-}
-
 .ambient {
   position: fixed;
-  z-index: 0;
+  z-index: -1;
   width: 340px;
   height: 340px;
   border-radius: 50%;
@@ -103,30 +51,22 @@ body {
 }
 
 .shell {
-  position: relative;
-  z-index: 1;
-  width: min(760px,100%);
+  width: min(760px, 100%);
   margin: 0 auto;
-  padding: clamp(20px,5vw,58px) 18px 70px;
+  padding: clamp(20px, 5vw, 58px) 18px 70px;
 }
 
 .glass {
-  background: linear-gradient(
-    145deg,
-    rgba(255,255,255,.105),
-    rgba(255,255,255,.035)
-  );
+  background: linear-gradient(145deg, rgba(255,255,255,.105), rgba(255,255,255,.035));
   border: 1px solid var(--line);
-  box-shadow:
-    0 24px 80px rgba(0,0,0,.32),
-    inset 0 1px 0 rgba(255,255,255,.12);
+  box-shadow: 0 24px 80px rgba(0,0,0,.32), inset 0 1px 0 rgba(255,255,255,.12);
   backdrop-filter: blur(24px);
   -webkit-backdrop-filter: blur(24px);
 }
 
 .intro {
   min-height: calc(100svh - 110px);
-  padding: clamp(26px,6vw,58px);
+  padding: clamp(26px, 6vw, 58px);
   border-radius: 30px;
   display: flex;
   flex-direction: column;
@@ -146,7 +86,7 @@ body {
 }
 
 .heart-mark {
-  font-family: Georgia,serif;
+  font-family: Georgia, serif;
   font-size: 2.6rem;
   color: #e6a8f0;
   margin: 20px 0 4px;
@@ -155,13 +95,13 @@ body {
 
 h1,
 h2 {
-  font-family: "Playfair Display",serif;
+  font-family: "Playfair Display", serif;
   font-weight: 600;
   letter-spacing: -.035em;
 }
 
 h1 {
-  font-size: clamp(2.7rem,8vw,4.7rem);
+  font-size: clamp(2.7rem, 8vw, 4.7rem);
   margin: 4px 0 24px;
 }
 
@@ -174,7 +114,7 @@ h2 span {
 .intro-copy {
   max-width: 560px;
   color: #e6d9eb;
-  font-size: clamp(.97rem,2.4vw,1.08rem);
+  font-size: clamp(.97rem, 2.4vw, 1.08rem);
   line-height: 1.85;
 }
 
@@ -187,12 +127,12 @@ h2 span {
   border-radius: 999px;
   padding: 16px 27px;
   margin-top: 27px;
-  background: linear-gradient(110deg,#b96bc9,#8e58b0);
+  background: linear-gradient(110deg, #b96bc9, #8e58b0);
   color: white;
-  font: 600 1rem "DM Sans",sans-serif;
+  font: 600 1rem "DM Sans", sans-serif;
   box-shadow: 0 9px 28px rgba(164,91,188,.28);
   cursor: pointer;
-  transition: transform .25s,filter .25s;
+  transition: transform .25s, filter .25s;
 }
 
 .primary-button:hover {
@@ -201,7 +141,7 @@ h2 span {
 }
 
 .primary-button:focus-visible,
-.spotify-control:focus-visible {
+.quiet-button:focus-visible {
   outline: 2px solid #f2c6fa;
   outline-offset: 4px;
 }
@@ -238,81 +178,22 @@ h2 span {
 .progress-fill {
   height: 100%;
   width: 0;
-  background: linear-gradient(90deg,#ad6cbe,#efb5f5);
+  background: linear-gradient(90deg, #ad6cbe, #efb5f5);
   transition: width .15s linear;
-}
-
-/* SPOTIFY */
-.spotify-card {
-  padding: 20px;
-  margin-bottom: 20px;
-  border: 1px solid rgba(255,255,255,.13);
-  border-radius: 22px;
-  background: rgba(20,12,27,.72);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-  box-shadow: 0 14px 40px rgba(0,0,0,.2);
-}
-
-.spotify-title {
-  color: #f0c9f5;
-  font-family: "Playfair Display",serif;
-  font-size: 1.2rem;
-  margin-bottom: 14px;
-}
-
-#spotify-embed iframe {
-  display: block;
-  width: 100%;
-  min-height: 152px;
-  border: 0;
-  border-radius: 12px;
-}
-
-.spotify-control {
-  display: block;
-  width: 100%;
-  border: 1px solid rgba(239,181,245,.35);
-  border-radius: 999px;
-  padding: 12px 18px;
-  margin-top: 14px;
-  color: white;
-  background: linear-gradient(110deg,#a95fbb,#75458f);
-  font: 600 .95rem "DM Sans",sans-serif;
-  cursor: pointer;
-  transition: filter .2s,transform .2s;
-}
-
-.spotify-control:hover:not(:disabled) {
-  filter: brightness(1.15);
-  transform: translateY(-1px);
-}
-
-.spotify-control:disabled {
-  opacity: .55;
-  cursor: wait;
-}
-
-.spotify-status {
-  color: #c5b4ce;
-  font-size: .78rem;
-  line-height: 1.5;
-  text-align: center;
-  margin: 12px 0 0;
 }
 
 .letter {
   border-radius: 28px;
-  padding: clamp(25px,6vw,54px);
+  padding: clamp(25px, 6vw, 54px);
 }
 
 .letter h2 {
-  font-size: clamp(2.2rem,7vw,3.3rem);
+  font-size: clamp(2.2rem, 7vw, 3.3rem);
   margin: 18px 0 30px;
 }
 
 .letter-body {
-  font-size: clamp(1.02rem,2.5vw,1.14rem);
+  font-size: clamp(1.02rem, 2.5vw, 1.14rem);
   line-height: 2;
   color: #eee3f1;
 }
@@ -337,7 +218,7 @@ h2 span {
 .reveal {
   opacity: 0;
   transform: translateY(22px);
-  transition: opacity .8s ease,transform .8s ease;
+  transition: opacity .8s ease, transform .8s ease;
 }
 
 .reveal.visible {
@@ -350,7 +231,7 @@ h2 span {
   padding-top: 25px;
   margin-top: 24px;
   color: #cbb6d3;
-  font-family: "Playfair Display",serif;
+  font-family: "Playfair Display", serif;
   font-size: 1.1rem;
 }
 
@@ -379,7 +260,7 @@ h2 span {
   }
 }
 
-@media(max-width:520px) {
+@media (max-width: 520px) {
   .shell {
     padding: 14px 12px 45px;
   }
@@ -390,20 +271,24 @@ h2 span {
     border-radius: 24px;
   }
 
+  .dialog-actions {
+    flex-direction: column;
+  }
+
+  .quiet-button {
+    width: 100%;
+  }
+
+  .primary-button.compact {
+    width: 100%;
+  }
+
   .letter {
     border-radius: 23px;
   }
-
-  .spotify-card {
-    padding: 15px;
-  }
-
-  .background-words {
-    opacity: .16;
-  }
 }
 
-@media(prefers-reduced-motion:reduce) {
+@media (prefers-reduced-motion: reduce) {
   *,
   *::before,
   *::after {

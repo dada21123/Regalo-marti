@@ -1,7 +1,9 @@
+
 (() => {
   const startButton = document.getElementById("start-reading");
   const intro = document.getElementById("intro");
   const letter = document.getElementById("letter");
+
   const progressFill = document.getElementById("progress-fill");
   const progressLabel = document.getElementById("progress-label");
 
@@ -12,13 +14,18 @@
   const paragraphs = [...document.querySelectorAll(".reveal")];
 
   const SPOTIFY_URI = "spotify:track:0NzZc6vQW14qI9qMTpEkpb";
-  const START_TIME = 41000;
+  const START_SECONDS = 41;
 
   let client = null;
   let spotifyAPI = null;
   let spotifyController = null;
-  let spotifyCreated = false;
+
+  let spotifyScriptStarted = false;
+  let spotifyPlayerCreated = false;
+  let spotifyPlayerReady = false;
   let spotifyPlaying = false;
+
+  let progressInitialized = false;
 
   /* SUPABASE */
 
@@ -30,9 +37,7 @@
     if (
       !window.supabase ||
       !cfg.SUPABASE_URL ||
-      cfg.SUPABASE_URL.includes("INSERISCI") ||
-      !cfg.SUPABASE_ANON_KEY ||
-      cfg.SUPABASE_ANON_KEY.includes("INSERISCI")
+      !cfg.SUPABASE_ANON_KEY
     ) {
       return null;
     }
@@ -48,10 +53,7 @@
   async function recordReadingStart() {
     const db = getClient();
 
-    if (!db) {
-      console.info("Supabase non configurato.");
-      return;
-    }
+    if (!db) return;
 
     try {
       const { error } = await db.rpc("record_reading_start", {
@@ -63,7 +65,7 @@
       if (error) {
         console.warn("Registrazione non riuscita:", error.message);
       }
-    } catch (e) {
+    } catch (error) {
       console.warn("Registrazione non riuscita.");
     }
   }
@@ -105,25 +107,22 @@
   }
 
   function updateProgress() {
-    const update = () => {
+    if (progressInitialized) return;
+    progressInitialized = true;
+
+    function update() {
       const max =
         document.documentElement.scrollHeight - window.innerHeight;
 
-      const pct = max <= 0
+      const percentage = max <= 0
         ? 100
-        : Math.min(
-            100,
-            Math.round((window.scrollY / max) * 100)
-          );
+        : Math.min(100, Math.round((window.scrollY / max) * 100));
 
-      progressFill.style.width = pct + "%";
-      progressLabel.textContent = pct + "%";
-    };
+      progressFill.style.width = percentage + "%";
+      progressLabel.textContent = percentage + "%";
+    }
 
-    window.addEventListener("scroll", update, {
-      passive: true
-    });
-
+    window.addEventListener("scroll", update, { passive: true });
     window.addEventListener("resize", update);
 
     update();
@@ -131,7 +130,7 @@
 
   /* SPOTIFY */
 
-  function setSpotifyStatus(message) {
+  function spotifyMessage(message) {
     spotifyStatus.textContent = message;
   }
 
@@ -141,41 +140,12 @@
       : "▶ Riproduci";
   }
 
-  function loadSpotifyAPI() {
-    if (window.SpotifyIframeApi) return;
-
-    window.onSpotifyIframeApiReady = (IFrameAPI) => {
-      spotifyAPI = IFrameAPI;
-
-      setSpotifyStatus(
-        "Player pronto. Premi play se la musica non parte automaticamente."
-      );
-
-      if (letter.classList.contains("hidden") === false) {
-        createSpotifyPlayer();
-      }
-    };
-
-    const script = document.createElement("script");
-
-    script.src = "https://open.spotify.com/embed/iframe-api/v1";
-    script.async = true;
-
-    script.onerror = () => {
-      setSpotifyStatus(
-        "Non riesco a caricare Spotify. Ricarica la pagina e riprova."
-      );
-    };
-
-    document.body.appendChild(script);
-  }
-
   function createSpotifyPlayer() {
-    if (!spotifyAPI || spotifyCreated) return;
+    if (!spotifyAPI || spotifyPlayerCreated) return;
 
-    spotifyCreated = true;
+    spotifyPlayerCreated = true;
 
-    setSpotifyStatus("Caricamento della canzone...");
+    spotifyMessage("Sto caricando la canzone...");
 
     spotifyAPI.createController(
       spotifyContainer,
@@ -184,78 +154,99 @@
         width: "100%",
         height: 152
       },
-      (controller) => {
+      controller => {
         spotifyController = controller;
 
-        spotifyButton.disabled = false;
+        controller.addListener("ready", () => {
+          // Carica la traccia impostando il punto iniziale a 00:41.
+          controller.loadEntity(
+            SPOTIFY_URI,
+            false,
+            START_SECONDS
+          );
+
+          spotifyPlayerReady = true;
+          spotifyButton.disabled = false;
+
+          spotifyMessage(
+            "Canzone pronta dal minuto 00:41. Premi Riproduci."
+          );
+        });
+
+        controller.addListener("playback_started", () => {
+          spotifyPlaying = true;
+          updateSpotifyButton();
+
+          spotifyMessage("La musica è in riproduzione ♡");
+        });
 
         controller.addListener("playback_update", event => {
           spotifyPlaying = !event.data.isPaused;
           updateSpotifyButton();
         });
-
-        setSpotifyStatus(
-          "La canzone è pronta. Se non parte, premi Riproduci."
-        );
-
-        // Posiziona la canzone a 00:41 e prova ad avviare.
-        try {
-          controller.seek(START_TIME);
-          controller.play();
-
-          setSpotifyStatus(
-            "La musica dovrebbe partire da 00:41. Se il browser blocca l'avvio, premi Riproduci."
-          );
-        } catch (error) {
-          setSpotifyStatus(
-            "Player pronto: premi Riproduci per ascoltare la canzone."
-          );
-        }
       }
     );
   }
 
-  function startSpotify() {
-    spotifyButton.disabled = true;
-
-    setSpotifyStatus("Sto preparando Spotify...");
-
+  function loadSpotifyAPI() {
+    // Evita di inserire più volte lo script Spotify.
     if (spotifyAPI) {
       createSpotifyPlayer();
-    } else {
-      loadSpotifyAPI();
+      return;
     }
+
+    if (spotifyScriptStarted) return;
+
+    spotifyScriptStarted = true;
+
+    window.onSpotifyIframeApiReady = API => {
+      spotifyAPI = API;
+      createSpotifyPlayer();
+    };
+
+    const script = document.createElement("script");
+
+    script.src = "https://open.spotify.com/embed/iframe-api/v1";
+    script.async = true;
+
+    script.onerror = () => {
+      spotifyScriptStarted = false;
+
+      spotifyMessage(
+        "Spotify non è riuscito a caricarsi. Ricarica la pagina."
+      );
+    };
+
+    document.body.appendChild(script);
   }
 
+  /* PLAY / PAUSA */
+
   spotifyButton.addEventListener("click", () => {
-    if (!spotifyController) return;
+    if (!spotifyController || !spotifyPlayerReady) return;
 
     try {
       if (spotifyPlaying) {
         spotifyController.pause();
       } else {
-        spotifyController.seek(START_TIME);
         spotifyController.play();
+        spotifyMessage("Avvio della musica...");
       }
     } catch (error) {
-      setSpotifyStatus(
-        "Usa i controlli del player Spotify per avviare la musica."
+      spotifyMessage(
+        "Non riesco ad avviare Spotify. Prova dai controlli del player."
       );
     }
   });
 
-  /* BOTTONE INIZIA LA LETTURA */
+  /* INIZIA LA LETTURA */
 
   startButton.addEventListener("click", () => {
     void recordReadingStart();
 
     showLetter();
 
-    startSpotify();
+    loadSpotifyAPI();
   });
-
-  // Carica l'API in anticipo, così è più probabile
-  // che sia pronta quando viene premuto il pulsante.
-  loadSpotifyAPI();
 
 })();
