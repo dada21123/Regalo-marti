@@ -1,47 +1,43 @@
-
 <!doctype html>
 <html lang="it">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#160f20">
-
   <title>Una lettera per Te</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="style.css">
-
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="config.js"></script>
   <script defer src="app.js"></script>
 </head>
 
 <body>
+  <div class="background-words" aria-hidden="true">
+    <div class="word-line line-one">CI SONO COSE CHE MERITANO DI ESSERE LETTE CON CALMA ♡ CI SONO COSE CHE MERITANO DI ESSERE LETTE CON CALMA ♡</div>
+    <div class="word-line line-two">OGNI PAROLA HA IL SUO TEMPO ✦ OGNI PAROLA HA IL SUO TEMPO ✦ OGNI PAROLA HA IL SUO TEMPO ✦</div>
+    <div class="word-line line-three">PRENDITI QUALCHE MINUTO PER TE ♡ PRENDITI QUALCHE MINUTO PER TE ♡</div>
+    <div class="word-line line-four">UNA LETTERA PER TE ✧ UNA LETTERA PER TE ✧ UNA LETTERA PER TE ✧</div>
+    <div class="word-line line-five">CI SONO COSE CHE MERITANO DI ESSERE LETTE CON CALMA ♡ CI SONO COSE CHE MERITANO DI ESSERE LETTE CON CALMA ♡</div>
+  </div>
 
   <div class="ambient ambient-one"></div>
   <div class="ambient ambient-two"></div>
 
   <main class="shell">
-
     <section class="intro glass" id="intro">
-
       <div class="eyebrow">UNA LETTERA PER TE</div>
-
       <div class="heart-mark" aria-hidden="true">♡</div>
-
       <h1>Ciao Marti</h1>
 
       <div class="intro-copy">
         <p>Prima che tu inizi a leggere, vorrei dirti una cosa: sappi che so che sei qui e che stai leggendo queste parole.</p>
-
         <p>Se per caso hai aperto questa pagina senza il mio permesso, ti chiedo un'ultima volta di fermarti e chiuderla.</p>
-
         <p>Non voglio obbligarti a fare nulla, né impedirti di scegliere. Alla fine, la decisione rimane soltanto tua.</p>
-
         <p>Se invece hai deciso di continuare, allora puoi iniziare.</p>
       </div>
 
@@ -50,15 +46,10 @@
       </button>
 
       <p class="tiny-note">Prenditi tutto il tempo che vuoi.</p>
-
-      <a class="privacy-link" href="privacy.html">
-        Informativa privacy
-      </a>
-
+      <a class="privacy-link" href="privacy.html">Informativa privacy</a>
     </section>
 
     <section class="letter-wrap hidden" id="letter" aria-live="polite">
-
       <header class="reading-header">
         <span>UNA LETTERA PER MARTINA</span>
         <span id="progress-label">0%</span>
@@ -69,27 +60,24 @@
       </div>
 
       <div class="spotify-card">
-
-        <div class="spotify-title">
-          La nostra colonna sonora ♡
-        </div>
+        <div class="spotify-title">La nostra colonna sonora ♡</div>
 
         <div id="spotify-embed"></div>
+
+        <button class="spotify-control" id="spotify-toggle" type="button" disabled>
+          ▶ Riproduci
+        </button>
 
         <p class="spotify-status" id="spotify-status">
           La musica ti accompagnerà durante la lettura.
         </p>
-
       </div>
 
       <article class="letter glass">
-
         <div class="letter-kicker">DA LEGGERE CON CALMA</div>
-
         <h2>Ciao 'more</h2>
 
         <div class="letter-body">
-
           <p class="reveal">
             Ti scrivo questo per un motivo… hai finalmente fatto la tua scelta, io non so cosa tu abbia scelto ora, ma so che lo hai fatto quindi andiamo al dunque:
           </p>
@@ -125,18 +113,13 @@
           <p class="reveal">
             Suona molto cringe, tutto questo è cringe, è vero, lo riconosco tranquillamente ma l'ho visto come il modo più corretto per farlo perché una lettera cartacea sarebbe stato sì, decisamente meglio ma non avrei avuto la certezza di sapere se tu l'avessi letta o meno, conosci come funziona l'ansia dopotutto.
           </p>
-
         </div>
-
       </article>
 
       <footer class="reading-footer">
         Continua a scorrere, senza fretta.
       </footer>
-
     </section>
-
   </main>
-
 </body>
 </html>
