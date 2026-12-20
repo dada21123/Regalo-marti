@@ -25,6 +25,20 @@
   <div class="ambient ambient-one"></div>
   <div class="ambient ambient-two"></div>
 
+  <!-- HEADER E BARRA FISSI -->
+  <div class="fixed-reading-ui hidden" id="fixed-reading-ui">
+
+    <header class="reading-header">
+      <span>UNA LETTERA PER MARTINA</span>
+      <span id="progress-label">0%</span>
+    </header>
+
+    <div class="progress-track">
+      <div class="progress-fill" id="progress-fill"></div>
+    </div>
+
+  </div>
+
   <main class="shell">
 
     <section class="intro glass" id="intro">
@@ -56,20 +70,6 @@
     </section>
 
     <section class="letter-wrap hidden" id="letter" aria-live="polite">
-
-      <!-- HEADER FISSO -->
-      <header class="reading-header">
-
-        <span>UNA LETTERA PER MARTINA</span>
-
-        <span id="progress-label">0%</span>
-
-      </header>
-
-      <!-- BARRA FISSA -->
-      <div class="progress-track">
-        <div class="progress-fill" id="progress-fill"></div>
-      </div>
 
       <article class="letter glass">
 
